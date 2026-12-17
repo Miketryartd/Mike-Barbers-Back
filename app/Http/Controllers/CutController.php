@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\IndexCutRequest;
 use App\Http\Requests\StoreCutRequest;
+use App\Http\Requests\UpdateCutRequest;
 use App\Http\Resources\CutResource;
 use App\Models\Cut;
+use Gate;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 
 class CutController extends Controller
 {
@@ -31,6 +34,7 @@ class CutController extends Controller
     public function store(StoreCutRequest $request): CutResource
     {
         //
+        Gate::authorize('create', Cut::class);
         $data = $request->validated();
        $cut = $request->user()->cuts()->create($data);
         return new CutResource($cut);
@@ -48,16 +52,23 @@ class CutController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateCutRequest $request, Cut $cut): CutResource
     {
         //
+        Gate::authorize('update', $cut);
+        $data = $request->validated();
+        $cut->update($data);
+        return new CutResource($cut);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Cut $cut): Response
     {
         //
+        Gate::authorize('delete', $cut);
+        $cut->delete();
+        return response()->noContent();
     }
 }
