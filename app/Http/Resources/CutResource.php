@@ -20,7 +20,9 @@ class CutResource extends JsonResource
             'cut_name' => $this->cut_name,
             'description' => $this->description,
             'price' => $this->price,
-            'sale' => $this->sale
+            'sale' => $this->sale,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at
         ];
     }
 }
