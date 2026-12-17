@@ -17,7 +17,7 @@ class Cut extends Model
     #[Scope]
     protected function filtered_search(Builder $query, array $filters): void {
         $query->when($filters['search'] ?? null , fn($q, $search) =>
-        $q->where('name', "like", "%{$search}%"))
+        $q->where('cut_name', "like", "%{$search}%"))
         ->when($filters['cut_id'] ?? null, fn ($q, $cut_id) =>
         $q->findOrFail('id', $cut_id));
     }
